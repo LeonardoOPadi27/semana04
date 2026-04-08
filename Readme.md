@@ -57,7 +57,7 @@ docker run -d -p 5000:5000 -v %cd%:/app --name caso2 caso2:v1
 Abrir en navegador:
 
 ```
-http://localhost:5000
+http://localhost:5003
 ```
 
 ---
@@ -77,7 +77,6 @@ en la carpeta del proyecto.
 
 ---
 
-## ⚡ Versiones de Docker
 
 ### 🟢 Versión base
 
@@ -129,4 +128,5 @@ Dockerfile.multistage
 
 ## 🔗 Repositorio
 
-(Aquí colocas tu link de GitHub)
+https://github.com/LeonardoOPadi27/semana04.git
+
