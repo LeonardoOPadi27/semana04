@@ -1,0 +1,28 @@
+FROM python:3.11-alpine
+
+LABEL maintainer="tucorreo@gmail.com"
+LABEL description="Semana04 - App Docker optimizada"
+
+# Instalar dependencias del sistema
+RUN apk add --no-cache gcc musl-dev linux-headers
+
+WORKDIR /app
+
+# Mejor uso de cache
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+# Usuario seguro
+RUN adduser -D appuser && chown -R appuser /app
+USER appuser
+
+EXPOSE 5000
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000')" || exit 1
+
+CMD ["python", "app.py"]
